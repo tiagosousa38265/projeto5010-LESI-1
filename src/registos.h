@@ -4,20 +4,21 @@
 typedef struct 
 {
     int ID;
-    const char* nome;
-    const char* email;
+    char nome[100];
+    char email[100];
 } Leitor;
 
 typedef struct 
 {
     int ID;
+    int ID_Leitor;
     int ano;
     int mes;
     int dia;
     int anofinal;
     int mesfinal;
     int diafinal;
-    int ISBN;
+    char ISBN[14];
 } Emprestimo;
 
 typedef struct
