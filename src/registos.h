@@ -15,7 +15,7 @@ typedef struct
     int ano;
     int mes;
     int dia;
-    int ISBN;
+    char ISBN[14];
 } Emprestimo;
 
 typedef struct
