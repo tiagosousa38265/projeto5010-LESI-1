@@ -14,6 +14,9 @@ typedef struct
     int ano;
     int mes;
     int dia;
+    int anofinal;
+    int mesfinal;
+    int diafinal;
     int ISBN;
 } Emprestimo;
 
