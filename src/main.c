@@ -4,6 +4,7 @@
 #include "registos.h"
 #include "utils/Array.h"
 #include "dados.h"
+#include "calculo_taxas.h"
 
 int main(int argc, char** argv)
 {
@@ -31,6 +32,27 @@ int main(int argc, char** argv)
     {
         Emprestimo* pemprestimo = (Emprestimo*)array_at(&Emprestimos, i);
         printf("%d;%d;%d;%d;%s\n", pemprestimo->ID_Leitor, pemprestimo->ano, pemprestimo->mes, pemprestimo->dia, pemprestimo->ISBN);
+    }
+
+    
+    int id, dia, mes, ano;
+    //Obtém o tempo atual em segundos desde 1 de janeiro de 1970
+    time_t segundos;
+    time(&segundos);
+
+    //Converte para a hora e data local do computador
+    struct tm *data_atual = localtime(&segundos);
+
+    //Extrai os valores
+    dia = data_atual->tm_mday;         //Dia do mês (1 a 31)
+    mes = data_atual->tm_mon + 1;      //Mês (0 a 11)
+    ano = data_atual->tm_year + 1900;  //Anos desde 1900
+    Array emprestimos_vencidos = emprestimov(&Emprestimos, dia, mes, ano);
+
+    for (size_t i = 0; i < emprestimos_vencidos.tamanho; i++)
+    {
+        Emprestimo* pEmprestimo = (Emprestimo*)(array_at(&emprestimos_vencidos, i));
+        printf("O emprestimo com ISBN %s está vencido\n", pEmprestimo->ISBN);
     }
 
     array_destroy(&Leitores);
