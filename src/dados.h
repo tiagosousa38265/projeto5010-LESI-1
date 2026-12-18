@@ -7,5 +7,6 @@
 #include "utils/Array.h"
 
 bool CarregarLeitores(Array* leitores);
+bool CarregarEmprestimos(Array* emprestimos);
 
 #endif
