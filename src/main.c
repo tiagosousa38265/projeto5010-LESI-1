@@ -1,4 +1,8 @@
 #include <stdio.h>
+#include <string.h>
+#include <conio.h>
+#include <ctype.h>
+#include <windows.h>
 #include <locale.h>
 
 #include "registos.h"
@@ -32,6 +36,11 @@ int main(int argc, char** argv)
         Emprestimo* pemprestimo = (Emprestimo*)array_at(&Emprestimos, i);
         printf("%d;%d;%d;%d;%s\n", pemprestimo->ID_Leitor, pemprestimo->ano, pemprestimo->mes, pemprestimo->dia, pemprestimo->ISBN);
     }
+
+    Livro livros[500];
+    int tamanho = CarregarLivros(livros);
+    if (tamanho == -1)
+        printf("Erro ao carregar livros!\n");
 
     array_destroy(&Leitores);
     array_destroy(&Emprestimos);
