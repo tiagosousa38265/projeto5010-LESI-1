@@ -25,4 +25,13 @@ typedef struct
     float taxa_dia;
 } Taxa;
 
+typedef struct
+{
+    char ISBN[14];
+    char titulo[150];
+    char autor[100];
+    char editora[100];
+    int ano;
+} Livro;
+
 #endif
