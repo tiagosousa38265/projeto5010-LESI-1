@@ -12,7 +12,6 @@ bool CarregarLeitores(Array* Leitores)
     while (fgets(linha, sizeof(linha), fptr) != NULL)
     {
         Leitor leitor;
-
         if (sscanf(linha, "%d;%99[^;];%99[^\r\n]", &leitor.ID, leitor.nome, leitor.email) != 3)
             continue;
 
@@ -50,4 +49,25 @@ bool CarregarEmprestimos(Array* Emprestimos)
 
     fclose(fptr);
     return true;
+}
+
+int CarregarLivros(Livro Livros[500])
+{
+    FILE* fptr;
+    fptr = fopen("data/livros.txt", "r");
+    if (fptr == NULL)
+        return -1;
+
+    char linha[512];
+    int i = 0;
+    while(fgets(linha, sizeof(linha), fptr))
+    {
+        if (sscanf(linha, "%13[^;];%149[^;];%99[^;];%99[^;];%d\n", Livros[i].ISBN, Livros[i].titulo, Livros[i].autor, Livros[i].editora, &Livros[i].ano) != 5)
+            continue;
+
+        i++;
+    }
+
+    fclose(fptr);
+    return i;
 }
