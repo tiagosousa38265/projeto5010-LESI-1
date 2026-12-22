@@ -8,5 +8,6 @@
 
 bool CarregarLeitores(Array* leitores);
 bool CarregarEmprestimos(Array* emprestimos);
+int CarregarLivros(Livro livros[500]);
 
 #endif
