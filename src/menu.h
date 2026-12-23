@@ -7,7 +7,7 @@
 #include "registos.h"
 #include "utils/Array.h"
 
-void CriarEmprestimo(Array emprestimos);
-int SelecionarOpcao(const char* opcoes[], int quantidade);
+void CriarEmprestimo(Array* emprestimos);
+int SelecionarOpcao(const char* opcoes[], int quantidade, bool emMenu);
 
 #endif
