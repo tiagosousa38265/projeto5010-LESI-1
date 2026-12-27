@@ -26,6 +26,25 @@ bool CarregarLeitores(Array* Leitores)
     return true;
 }
 
+bool SalvarLeitor(const Leitor* leitor)
+{
+    FILE* fptr;
+    fptr = fopen("data/leitores.txt", "a");
+    if (fptr == NULL)
+        return false;
+
+    if (fprintf(fptr, "%d;%s;%s\n", leitor->ID, leitor->nome, leitor->email) < 0)
+    {
+        fclose(fptr);
+        return false;
+    }
+
+    if (fclose(fptr) == EOF)
+        return false;
+
+    return true;
+}
+
 bool CarregarEmprestimos(Array* Emprestimos)
 {
     FILE* fptr;
@@ -48,6 +67,25 @@ bool CarregarEmprestimos(Array* Emprestimos)
     }
 
     fclose(fptr);
+    return true;
+}
+
+bool SalvarEmprestimo(const Emprestimo* emprestimo)
+{
+    FILE* fptr;
+    fptr = fopen("data/emprestimos.txt", "a");
+    if (fptr == NULL)
+        return false;
+
+    if (fprintf(fptr, "%d;%d;%d;%d;%s\n", emprestimo->ID_Leitor, emprestimo->ano, emprestimo->mes, emprestimo->dia, emprestimo->ISBN) < 0)
+    {
+        fclose(fptr);
+        return false;
+    }
+
+    if (fclose(fptr) == EOF)
+        return false;
+
     return true;
 }
 
