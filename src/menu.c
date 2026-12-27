@@ -14,23 +14,23 @@
 #define ITEMS_VISIVEIS 20
 #define MAX_OPCOES 500
 
-void LimparLinha(int linha)
+static void LimparLinha(int linha)
 {
     printf("\033[%d;1H\033[2K", linha);
 }
 
-void PosicionarCursor(int linha, int coluna)
+static void PosicionarCursor(int linha, int coluna)
 {
     printf("\033[%d;%dH", linha, coluna);
 }
 
-void MostrarCursor(bool mostrar)
+static void MostrarCursor(bool mostrar)
 {
     mostrar ? printf("\033[?25h") : printf("\033[?25l");
 }
 
 // Linha atual do cursor na janela visível (começa em 1, como no ANSI)
-int LinhaAtual()
+static int LinhaAtual()
 {
     CONSOLE_SCREEN_BUFFER_INFO info;
 
@@ -245,7 +245,7 @@ const char* SelecionarLivro(Livro livros[], int tamanho)
     return livros[indice].ISBN;
 }
 
-static int LerIdLeitor(void)
+static int LerIdLeitor(Array* emprestimos)
 {
     int id;
 
@@ -254,11 +254,32 @@ static int LerIdLeitor(void)
         printf("ID do leitor: ");
 
         if (!LerInteiro(&id))
+        {
             printf("\033[31mInsira um valor válido.\033[m\n");
-        else if (id < 0)
+            continue;
+        }
+
+        if (id < 0)
+        {
             printf("\033[31mIDs negativos não são permitidos! Tente novamente.\033[m\n");
-        else
-            return id;
+            continue;
+        }
+
+        bool idExiste = false;
+        for (size_t i = 0; i < emprestimos->tamanho; i++)
+        {
+            Emprestimo* pEmprestimo = (Emprestimo*)(array_at(emprestimos, i));
+            if (id == pEmprestimo->ID_Leitor)
+            {
+                printf("\033[31mO Leitor já requisitou um livro!\033[m\n");
+                idExiste = true;
+                break;
+            }
+        }
+        if (idExiste)
+            continue;
+        
+        return id;
     }
 }
 
@@ -277,7 +298,7 @@ void CriarEmprestimo(Array* emprestimos)
     printf("==== NOVO EMPRÉSTIMO ====\n");
 
     Emprestimo emprestimo = {0};
-    emprestimo.ID_Leitor = LerIdLeitor();
+    emprestimo.ID_Leitor = LerIdLeitor(emprestimos);
 
     Livro livros[MAX_OPCOES];
     int tamanho = CarregarLivros(livros);
@@ -293,10 +314,69 @@ void CriarEmprestimo(Array* emprestimos)
     DefinirDataAtual(&emprestimo);
 
     array_push_back(emprestimos, &emprestimo);
+    if (!SalvarEmprestimo(&emprestimo))
+    {
+        printf("\n\033[31mFalha ao salvar empréstimo. Tente novamente.\033[m\n");
+        EsperarEnter();
+        return;
+    }
 
     printf("\n\033[32mEmpréstimo criado com sucesso!\033[m\n");
-    printf("ID: %d\n", emprestimo.ID_Leitor);
-    printf("ISBN: %s\n", emprestimo.ISBN);
-    printf("Data: %02d/%02d/%04d\n", emprestimo.dia, emprestimo.mes, emprestimo.ano);
+    EsperarEnter();
+}
+
+static int GerarIDLeitor(Array* leitores)
+{
+    int maiorId = 0;
+    for (size_t i = 0; i < leitores->tamanho; i++)
+    {
+        Leitor* pLeitor = (Leitor*)(array_at(leitores, i));
+        if (pLeitor->ID > maiorId)
+            maiorId = pLeitor->ID;
+    }
+
+    return maiorId + 1;
+}
+
+void RegistarLeitor(Array* leitores)
+{
+    printf("==== NOVO LEITOR ====\n");
+
+    Leitor leitor = {0};
+    char nome[100];
+    char email[100];
+
+    while (true)
+    {
+        printf("Nome: ");
+        if ((!LerTexto(nome, sizeof(nome)) || nome[0] == '\0'))
+        {
+            printf("\033[31mInsira um valor válido.\033[m\n");
+            continue;
+        }
+
+        printf("Email: ");
+        if (!LerTexto(email, sizeof(email)) || email[0] == '\0')
+        {
+            printf("\033[31mInsira um valor válido.\033[m\n");
+            continue;
+        }
+
+        break;
+    }
+
+    leitor.ID = GerarIDLeitor(leitores);
+    strcpy(leitor.nome, nome);
+    strcpy(leitor.email, email);
+    array_push_back(leitores, &leitor);
+
+    if (!SalvarLeitor(&leitor))
+    {
+        printf("\n\033[31mFalha ao salvar leitor. Tente novamente.\033[m\n");
+        EsperarEnter();
+        return;
+    }
+
+    printf("\n\033[32mLeitor registado com sucesso!\033[m\n");
     EsperarEnter();
 }
