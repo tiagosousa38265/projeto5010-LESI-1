@@ -35,21 +35,16 @@ Array emprestimov(Array* array, int dia, int mes, int ano)
 {
     Array emprestimos_vencidos;
     array_init(&emprestimos_vencidos, sizeof(Emprestimo));
+    int tempo = 86400 * (ano * 365  + mes * 30  + dia);
     for (size_t i = 0; i < array->tamanho; i++)
     {
         Emprestimo* pEmprestimo = (Emprestimo*)(array_at(array, i));
-        if(pEmprestimo->anofinal < ano)
-        {
-            array_push_back(&emprestimos_vencidos,pEmprestimo);
-        }
-        else if(pEmprestimo->mesfinal < mes)
-        {
-            array_push_back(&emprestimos_vencidos,pEmprestimo);
-        }
-        else if(pEmprestimo->diafinal < dia)
-        {
-            array_push_back(&emprestimos_vencidos,pEmprestimo);
-        }
+        int tempo_emprestimo = 86400 * (pEmprestimo->ano * 365  + pEmprestimo->mes * 30  + pEmprestimo->dia);
+        if (tempo < tempo_emprestimo)
+            continue;
+
+        if (tempo - tempo_emprestimo >= 7 * 86400)
+            array_push_back(&emprestimos_vencidos, pEmprestimo);
     }
     return emprestimos_vencidos;
 }
