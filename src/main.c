@@ -40,7 +40,7 @@ int main(int argc, char** argv)
         switch (opcao)
         {
         case 0:
-            CriarEmprestimo(&emprestimos);
+            CriarEmprestimo(&emprestimos, &leitores);
             break;
         case 1:
             RegistarLeitor(&leitores);

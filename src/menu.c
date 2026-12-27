@@ -245,7 +245,7 @@ const char* SelecionarLivro(Livro livros[], int tamanho)
     return livros[indice].ISBN;
 }
 
-static int LerIdLeitor(Array* emprestimos)
+static int LerIdLeitor(Array* emprestimos, Array* leitores)
 {
     int id;
 
@@ -266,18 +266,36 @@ static int LerIdLeitor(Array* emprestimos)
         }
 
         bool idExiste = false;
+        for (size_t i = 0; i < leitores->tamanho; i++)
+        {
+            Leitor* pLeitor = (Leitor*)(array_at(leitores, i));
+            if (pLeitor->ID == id)
+            {
+                idExiste = true;
+                break;
+            }
+        }
+        if (!idExiste)
+        {
+            printf("\033[31mLeitor não encontrado.\033[m\n");
+            continue;
+        }
+
+        bool jaRequisitou = false;
         for (size_t i = 0; i < emprestimos->tamanho; i++)
         {
             Emprestimo* pEmprestimo = (Emprestimo*)(array_at(emprestimos, i));
             if (id == pEmprestimo->ID_Leitor)
             {
-                printf("\033[31mO Leitor já requisitou um livro!\033[m\n");
-                idExiste = true;
+                jaRequisitou = true;
                 break;
             }
         }
-        if (idExiste)
+        if (jaRequisitou)
+        {
+            printf("\033[31mO Leitor já requisitou um livro!\033[m\n");
             continue;
+        }
         
         return id;
     }
@@ -293,12 +311,12 @@ static void DefinirDataAtual(Emprestimo* emprestimo)
     emprestimo->dia = t->tm_mday;
 }
 
-void CriarEmprestimo(Array* emprestimos)
+void CriarEmprestimo(Array* emprestimos, Array* leitores)
 {
     printf("==== NOVO EMPRÉSTIMO ====\n");
 
     Emprestimo emprestimo = {0};
-    emprestimo.ID_Leitor = LerIdLeitor(emprestimos);
+    emprestimo.ID_Leitor = LerIdLeitor(emprestimos, leitores);
 
     Livro livros[MAX_OPCOES];
     int tamanho = CarregarLivros(livros);
@@ -360,6 +378,22 @@ void RegistarLeitor(Array* leitores)
         {
             printf("\033[31mInsira um valor válido.\033[m\n");
             continue;
+        }
+
+        bool emailExiste = false;
+        for (size_t i = 0; i < leitores->tamanho; i++)
+        {
+            Leitor* pLeitor = (Leitor*)(array_at(leitores, i));
+            if (strcmp(pLeitor->email, email) == 0)
+            {
+                emailExiste = true;
+                break;
+            }
+        }
+        if (emailExiste)
+        {
+            printf("\033[31mEste email já foi registado!\033[m\n");
+            continue; 
         }
 
         break;
