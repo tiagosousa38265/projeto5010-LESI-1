@@ -10,14 +10,10 @@ typedef struct
 
 typedef struct 
 {
-    int ID;
     int ID_Leitor;
     int ano;
     int mes;
     int dia;
-    int anofinal;
-    int mesfinal;
-    int diafinal;
     char ISBN[14];
 } Emprestimo;
 
