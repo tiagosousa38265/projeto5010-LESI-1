@@ -1,3 +1,4 @@
 1;Tiago Sousa;tiago@email.com
-2;Jos‚ Carlos;jose@email.com
+2;Josï¿½ Carlos;jose@email.com
 3;Isabella;isabella@email.com
+4;Vitor;vitor@email.com
