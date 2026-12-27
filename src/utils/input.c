@@ -4,6 +4,7 @@
 #include <ctype.h>
 #include <errno.h>
 #include <stdio.h>
+#include <limits.h>
 
 #include "input.h"
 
@@ -52,6 +53,26 @@ bool LerInteiro(int* valor)
         return false;
 
     *valor = (int)numero;
+    return true;
+}
+
+bool LerTexto(char* destino, size_t tamanho)
+{
+    fflush(stdout);
+
+    if (fgets(destino, (int)tamanho, stdin) == NULL)
+        return false;
+
+    size_t fim = strcspn(destino, "\r\n");
+
+    if (destino[fim] == '\0')
+    {
+        int c;
+        while ((c = getchar()) != '\n' && c != EOF)
+            continue;
+    }
+
+    destino[fim] = '\0';
     return true;
 }
 
