@@ -15,14 +15,17 @@ int main(int argc, char** argv)
 {
     setvbuf(stdout, NULL, _IOFBF, 1 << 16);
     setlocale(LC_ALL, "PT_PT.UTF-8");
-    const char* opcoes[] = {"Criar empréstimo", "Consultar leitores", "Consultar empréstimos", "Consultar multas"};
-    int quantidade = 4;
+    const char* opcoes[] = {"Criar empréstimo", "Consultar leitores", "Consultar empréstimos", "Consultar multas", "Renovar empréstimo"};
+    int quantidade = 5;
 
     Array emprestimos;
     array_init(&emprestimos, sizeof(Emprestimo));
 
     if (!CarregarEmprestimos(&emprestimos))
+    {
         printf("Erro ao carregar empréstimos!\n");
+        return 1; // sem isto, guardar apagaria o ficheiro
+    }
 
     while (true)
     {
@@ -31,6 +34,9 @@ int main(int argc, char** argv)
         {
         case 0:
             CriarEmprestimo(&emprestimos);
+            break;
+        case 4:
+            RenovarEmprestimo(&emprestimos);
             break;
         }
     }

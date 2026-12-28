@@ -8,6 +8,7 @@
 #include "utils/Array.h"
 
 void CriarEmprestimo(Array* emprestimos);
+void RenovarEmprestimo(Array* emprestimos);
 int SelecionarOpcao(const char* opcoes[], int quantidade, bool emMenu);
 
 #endif
