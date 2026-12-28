@@ -8,7 +8,10 @@
 #include "utils/Array.h"
 
 void CriarEmprestimo(Array* emprestimos);
-void RenovarEmprestimo(Array* emprestimos);
+#define MAX_OPCOES 500
+
+void EsperarEnter(void);
+int LerIdLeitor(void);
 int SelecionarOpcao(const char* opcoes[], int quantidade, bool emMenu);
 
 #endif

@@ -10,6 +10,7 @@
 #include "dados.h"
 #include "calculo_taxas.h"
 #include "menu.h"
+#include "renovacao.h"
 
 int main(int argc, char** argv)
 {
